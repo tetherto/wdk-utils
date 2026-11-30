@@ -29,15 +29,15 @@
     "@noble/hashes": "^2.2.0",
     "@scure/base": "^2.2.0",
     "@scure/bip39": "^2.2.0",
-    "bare-node-runtime": "^1.5.2",
+    "bare-wdk-runtime": "^3.0.2",
     "shamir-secret-sharing": "^0.0.4"
   },
   "devDependencies": {
+    "bolt11": "^1.4.1",
     "cross-env": "7.0.3",
     "jest": "29.7.0",
     "standard": "17.1.2",
-    "typescript": "5.8.3",
-    "bolt11": "^1.4.1"
+    "typescript": "5.8.3"
   },
   "exports": {
     ".": {
