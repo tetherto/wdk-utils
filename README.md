@@ -15,6 +15,7 @@ See the [WDK Utils documentation](https://docs.wdk.tether.io/tools/wdk-utils/). 
 - **EVM Address Validation**: Validates Ethereum-like addresses, including EIP-55 checksum validation.
 - **EIP-681 Payment Request Parsing**: Parses Ethereum payment request URIs for token transfers.
 - **Lightning Network Validation**: Validates Lightning invoices and Lightning addresses.
+- **Nano Address Validation**: Validates `nano_` (and legacy `xrb_`) Nano (XNO) addresses, including the Blake2b checksum.
 - **Solana Address Validation**: Validates base58-encoded 32-byte Solana addresses, including off-curve PDAs.
 - **Spark Address Validation**: Supports Spark address formats.
 - **TON Address Validation**: Validates raw and user-friendly (base64/base64url) TON addresses, including CRC16-CCITT checksums.
@@ -66,6 +67,7 @@ import {
   parseEip681Request,
   validateLightningInvoice,
   validateLightningAddress,
+  validateNanoAddress,
   validateSolanaAddress,
   validateSparkAddress,
   validateTonAddress,
@@ -123,6 +125,10 @@ console.log(sparkResult) // { success: true, type: 'spark' | 'btc', compatibleNe
 const tonResult = validateTonAddress('EQDKbjIcfM6ezt8KjKJJLshZJJSqX7XOA4ff-W72r5gqPrHF')
 console.log(tonResult) // { success: true, type: 'ton' }
 
+// Nano Address Validation
+const nanoResult = validateNanoAddress('nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3')
+console.log(nanoResult) // { success: true, type: 'nano' }
+
 const umaResult = validateUmaAddress('$user@domain.com')
 console.log(umaResult) // { success: true, type: 'uma' }
 
@@ -157,6 +163,7 @@ console.log(recovered === mnemonic); // true
 | `validateSolanaAddress(address)` | Solana address string | `{ success: true, type: 'solana' }` | `{ success: false, reason: string }` |
 | `validateSparkAddress(address)` | Spark address string | `{ success: true, type: 'spark' \| 'btc', compatibleNetworks: ('mainnet' \| 'testnet' \| 'regtest' \| 'signet' \| 'local')[] }` — L1 deposit addresses for testnet/signet and regtest/local share their Bitcoin formats and list both networks | `{ success: false, reason: string }` |
 | `validateTonAddress(address)` | TON address string (raw `<workchain>:<hex>` or user-friendly base64/base64url) | `{ success: true, type: 'ton' }` — user-friendly addresses are verified against their CRC16-CCITT checksum | `{ success: false, reason: string }` |
+| `validateNanoAddress(address)` | Nano (XNO) address string (`nano_...`, or the legacy `xrb_...`) | `{ success: true, type: 'nano' }` — the checksum is verified against the 5-byte Blake2b hash of the public key | `{ success: false, reason: string }` |
 | `validateUmaAddress(address)` | UMA string (`$user@domain`) | `{ success: true, type: 'uma' }` | `{ success: false, reason: string }` |
 
 ### Payment URI Parsing
