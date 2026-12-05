@@ -51,6 +51,18 @@ describe('validateAddress', () => {
     expect(result).toEqual({ success: true, type: 'ton' })
   })
 
+  it('dispatches nano chain ids to the Nano validator', () => {
+    const result = validateAddress('nano:mainnet', 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3')
+
+    expect(result).toEqual({ success: true, type: 'nano' })
+  })
+
+  it('returns the Nano validator failure for a bad Nano checksum', () => {
+    const result = validateAddress('nano', 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr4')
+
+    expect(result).toEqual({ success: false, reason: 'INVALID_CHECKSUM' })
+  })
+
   it('accepts a bare chain namespace without a reference', () => {
     const result = validateAddress('eip155', '0x742d35Cc6634C0532925a3b844Bc454e4438f44e')
 
