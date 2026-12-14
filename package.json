@@ -45,6 +45,11 @@
       "bare": "./bare.js",
       "default": "./index.js"
     },
+    "./bolt11": {
+      "types": "./types/src/bolt11/index.d.ts",
+      "bare": "./src/bolt11/bare.js",
+      "default": "./src/bolt11/index.js"
+    },
     "./package": {
       "default": "./package.json"
     }
