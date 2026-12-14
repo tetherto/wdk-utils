@@ -150,7 +150,7 @@ console.log(recovered === mnemonic); // true
 | `validateAddress(chainId, address)` | CAIP-2 chain id (e.g. `'eip155:1'`) and address string | The chain validator's result (see rows below). For `bip122` and `spark` chain ids the reference also selects the expected network | `{ success: false, reason: string }` — `'NETWORK_MISMATCH'` when a Bitcoin or Spark address belongs to another network or the reference is missing or unknown, `'UNSUPPORTED_CHAIN'` when the chain namespace has no validator, `'INVALID_CHAIN_ID'` for a malformed chain id |
 | `validateBitcoinAddress(address)` | Bitcoin address string | `{ success: true, type: 'p2pkh' \| 'p2sh' \| 'bech32' \| 'bech32m', compatibleNetworks: ('bitcoin' \| 'testnet' \| 'regtest')[] }` — legacy testnet-format addresses list both `'testnet'` and `'regtest'`, since the two networks share Base58 version bytes | `{ success: false, reason: string }` |
 | `validateEVMAddress(address)` | EVM address string | `{ success: true, type: 'evm' }` | `{ success: false, reason: string }` |
-| `validateLightningInvoice(invoice)` | BOLT-11 invoice string | `{ success: true, type: 'invoice' }` — format check only; read `timeExpireDate` from `decode()` to check expiry | `{ success: false, reason: string }` |
+| `validateLightningInvoice(invoice)` | BOLT-11 invoice string | `{ success: true, type: 'invoice' }` — format check only; read `timeExpireDate` from `decode()` (`@tetherto/wdk-utils/bolt11`) to check expiry | `{ success: false, reason: string }` |
 | `decodeLnurl(lnurl)` | LNURL string (`lnurl1...`, optional `lightning:` prefix) | `{ success: true, type: 'lnurl', data: string }` — the normalized URL an LNURL client will request; only `https:` URLs, plus `http:` for `.onion` hosts (LUD-01); the host is not checked, so the code that fetches the URL must block loopback, link-local and private targets | `{ success: false, reason: string }` — `'UNSUPPORTED_URL'` for any other target |
 | `validateLnurl(lnurl)` | LNURL string (`lnurl1...`) | `{ success: true, type: 'lnurl' }` — the encoded URL must pass the same rule as `decodeLnurl` | `{ success: false, reason: string }` — `'UNSUPPORTED_URL'` when the encoded target is not an allowed URL |
 | `validateLightningAddress(address)` | Lightning address string | `{ success: true, type: 'address' }` | `{ success: false, reason: string }` |
@@ -219,6 +219,21 @@ console.log(recovered === mnemonic); // true
   | 'DUPLICATE_PARAM'             // address, uint256 or value given twice, or uint256 together with a non-zero value
 }
 ```
+
+### Lightning Invoices (BOLT-11)
+
+The BOLT-11 helpers are exported from the `bolt11` subpath. `validateLightningInvoice` is also exported from the package root.
+
+```javascript
+import { decode, encode, sign, getHashToSign } from '@tetherto/wdk-utils/bolt11'
+```
+
+| Function | Input | Returns on success | Returns on failure |
+|---|---|---|---|
+| `decode(invoice)` | BOLT-11 invoice string (optional `lightning:` prefix) | `{ success: true, type: 'invoice', data: DecodedLightningInvoice }` | `{ success: false, reason: string }` |
+| `getHashToSign(invoiceData)` | `DecodedLightningInvoice` | `{ success: true, type: 'hash', data: Uint8Array }` — the SHA-256 hash to sign | `{ success: false, reason: string }` |
+| `sign(invoiceData, privateKey)` | `DecodedLightningInvoice` and a hex string or `Uint8Array` private key | `{ success: true, type: 'invoice', data: DecodedLightningInvoice }` — the signed invoice data | `{ success: false, reason: string }` |
+| `encode(invoiceData)` | Signed `DecodedLightningInvoice` | `{ success: true, type: 'invoice', data: string }` — the encoded invoice | `{ success: false, reason: string }` |
 
 ### Utilities
 
